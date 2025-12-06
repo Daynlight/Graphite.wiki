@@ -1,5 +1,6 @@
 
-## Features & Updates (v1)
+## Features & Updates
+
 ### v1.0.0
 - **Sandbox Mode** – Run scripts safely without crashing. 
 - **Safer Script Destroy** – Improved stability and error handling.  
