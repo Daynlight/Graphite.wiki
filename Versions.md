@@ -1,5 +1,9 @@
 # Features & Updates
 
+### v1.0.1
+- **Sandbox mode** – now tests before execution.
+- **Edge cases** – for ```Graphite```, ```Flags```, ```AppRenderer```, ```ScriptLoader``` 
+
 ### v1.0.0
 - **Sandbox Mode** – Run scripts safely without crashing. 
 - **Safer Script Destroy** – Improved stability and error handling.  
@@ -13,12 +17,20 @@
 ## Todo/Done
 
 <details open>
+<summary>v1.0.1</summary>
+
+- [x] ScriptController edge-cases and error handling.
+- [x] Sandbox mode now tests before execution.
+- [x] Edge cases for ```Graphite```, ```Flags```, ```AppRenderer```, ```ScriptLoader``` 
+</details>
+
+<details>
 <summary>v1.0.0</summary>
 
 - [x] Sandbox mode.
+- [x] Script sandbox last write.
 - [x] Separate ```CWindow``` renderer via ```AppRenderer```.
 - [x] Safer script destroy.
-- [x] sandbox flag
 </details>
 
 <details>
@@ -28,12 +40,14 @@
 - [x] help flag
 - [x] init flag
 - [x] verbose flag
-- [x] simple points
+- [x] points
 - [x] print multiple points
-- [x] installation via cmake
+- [x] installation
+- [x] interfaces installing
 - [x] simple example
+- [x] installation guide
+- [x] docs
 - [x] single flags
-- [x] multiple flags
 - [x] path specify
-- [x] auto create
+- [x] Auto Create
 </details>
