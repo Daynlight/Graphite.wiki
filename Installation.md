@@ -12,28 +12,21 @@ Follow these steps to install Graphite on Linux:
 - OpenGL libraries
 
 ## Steps
-1. Clone the repository (with submodules):
-	```bash
-	git clone --recursive https://github.com/daynlight/Graphite.git
-	cd Graphite
-	```
-2. Create and enter the build directory:
-	```bash
-	mkdir -p build
-	cd build
-	```
-3. Configure the project:
-	```bash
-	cmake ..
-	```
-4. Build Graphite:
-	```bash
-	cmake --build . --config Release
-	```
-5. Install Graphite:
-	```bash
-	sudo cmake --install build/ --config Release
-	```
+```bash
+git clone --recursive https://github.com/daynlight/Graphite.git
+cd Graphite
+
+mkdir -p build
+cd build
+cmake ..
+cmake --build . --config Release
+cd ..
+
+cd bin/
+sudo ./GraphiteInstaller
+
+cd ../..
+```
 
 ## Running Graphite
 Run the application with:
