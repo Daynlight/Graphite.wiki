@@ -1,5 +1,7 @@
 # Graphite Architecture
 
+> 🚧 **Note:** More architecture documentation, UI improvements, and 3D support are planned! See Roadmap.md for details.
+
 ## Overview
 Graphite is structured around two main layers: the **App layer** and the **Script layer**.  
 The engine also provides a **sandbox mode** that protects the application from script errors.  
@@ -19,16 +21,14 @@ The App layer manages the core application logic and runtime environment:
 ### Sandboxing Workflow *(not fully implemented yet)*
 Graphite isolates script execution to prevent unsafe modifications:
 
-1. A snapshot of the current plots is copied into the sandbox.
-2. The App layer launches the sandbox using **fork + execvp**.
-3. The sandboxed script runs independently from the main process.
-4. If the script finishes successfully:
-   - The modified plot data is returned and applied.
-5. If a failure occurs:
-   - All changes are discarded.
+1. Current state is first runs on fork isolated and independently from the main process.
+2. If the script finishes successfully:
+   - The main program runs operation.
+3. If a failure occurs:
+   - We don't run on main thread.
    - The user receives an error report.
 
-This mechanism ensures that faulty or unstable scripts cannot crash Graphite or corrupt its internal state.
+This mechanism ensures that faulty or unstable scripts cannot crash Graphite but it is much slower because of twice execution.
 
 ---
 
