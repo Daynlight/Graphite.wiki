@@ -64,7 +64,7 @@ cd ../..
 ```
 
 ### via Binaries
-1. Install binaries file from release named ```<version>-bin```.
+1. Install binaries file from release named [```<version>-bin```](https://github.com/Daynlight/Graphite/releases?q=bin&expanded=true).
 2. Run ```GraphiteInstaller``` with sudo
 ```bash
 sudo ./GraphiteInstaller
