@@ -90,7 +90,7 @@ Graphite <flags> <path>
 * `-s` - sandbox mode.
 * `-v` - verbose modes.
 
-[More Usage Information](Usage.md)
+[More Usage Information](https://github.com/Daynlight/Graphite/wiki/Usage)
 
 
 
@@ -101,4 +101,4 @@ Graphite <flags> <path>
 
 
 ## Troubleshooting
-See [Troubleshooting.md](Troubleshooting.md) for common issues and solutions.
+See [Troubleshooting.md](https://github.com/Daynlight/Graphite/wiki/Troubleshooting) for common issues and solutions.

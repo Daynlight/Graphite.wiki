@@ -195,12 +195,12 @@ extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
 
 
 ## How to Run
-1. [Install Graphite](Installation.md) 
+1. [Install Graphite](https://github.com/Daynlight/Graphite/wiki/Installation) 
 2. Place your script in the project directory as `Graphite.cpp`.
 3. Run Graphite:
 	 ```bash
 	 Graphite <flags> <path>
 	 ```
-[More Usage Information](Usage.md)
+[More Usage Information](https://github.com/Daynlight/Graphite/wiki/Usage)
 
 See the **repository** and [Examples folder](https://github.com/Daynlight/Graphite/tree/main/Examples) for more **sample scripts**.

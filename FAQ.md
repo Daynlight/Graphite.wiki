@@ -31,7 +31,7 @@ Graphite is **a fast, C++-based math visualization app** for **2D/3D math operat
 
 
 ## How do I install Graphite?
-See the [Installation](Installation.md) **section** in the **documentation**.
+See the [Installation](https://github.com/Daynlight/Graphite/wiki/Installation) **section** in the **documentation**.
 
 
 
@@ -42,7 +42,7 @@ See the [Installation](Installation.md) **section** in the **documentation**.
 
 
 ## What language do I use for scripts?
-Scripts are **written in C++** and must **implement** the `ScriptInterface`. Look [WritingScripts](WritingScripts.md) section for more information.
+Scripts are **written in C++** and must **implement** the `ScriptInterface`. Look [WritingScripts](https://github.com/Daynlight/Graphite/wiki/WritingScripts) section for more information.
 
 
 
@@ -53,7 +53,7 @@ Scripts are **written in C++** and must **implement** the `ScriptInterface`. Loo
 
 
 ## How do I run my script?
-**Place your script** as `Graphite.cpp` in the **project directory**, then **run the app with desired flags**. Look [Usage](Usage.md) section for more information.
+**Place your script** as `Graphite.cpp` in the **project directory**, then **run the app with desired flags**. Look [Usage](https://github.com/Daynlight/Graphite/wiki/Usage) section for more information.
 
 
 
@@ -69,7 +69,7 @@ Scripts are **written in C++** and must **implement** the `ScriptInterface`. Loo
 - `-s` / `--sandbox`: Enable sandbox mode.
 - `-v` / `-d` / `--verbose` / `--debug`: Enable verbose/debug output.
 
-Look [Usage](Usage.md) section for more information.
+Look [Usage](https://github.com/Daynlight/Graphite/wiki/Usage) section for more information.
 
 
 

@@ -56,29 +56,29 @@ Graphite is **2D/3D math visual** app like **geogebra, desoms, matplotlib in pyt
 
 ## Topics
 ### Getting Started
-- 🛠️ [Installation](Installation.md)
-- 🧑‍💻 [Usage](Usage.md)
-- 📚 [Tutorials](Tutorials.md)
-- 🧑‍🔬 [Examples](Examples.md)
-- 📝 [WritingScripts](WritingScripts.md)
-- 📦 [PackageManager](PackageManager.md)
+- 🛠️ [Installation](https://github.com/Daynlight/Graphite/wiki/Installation)
+- 🧑‍💻 [Usage](https://github.com/Daynlight/Graphite/wiki/Usage)
+- 📚 [Tutorials](https://github.com/Daynlight/Graphite/wiki/Tutorials)
+- 🧑‍🔬 [Examples](https://github.com/Daynlight/Graphite/wiki/Examples)
+- 📝 [WritingScripts](https://github.com/Daynlight/Graphite/wiki/WritingScripts)
+- 📦 [PackageManager](https://github.com/Daynlight/Graphite/wiki/PackageManager)
 
 ### References
-- 🧮 [MathLib](MathLib.md)
-- 🗂️ [APIReference](APIReference.md)
-- 🖼️ [RenderingEngine](RenderingEngine.md)
+- 🧮 [MathLib](https://github.com/Daynlight/Graphite/wiki/MathLib)
+- 🗂️ [APIReference](https://github.com/Daynlight/Graphite/wiki/APIReference)
+- 🖼️ [RenderingEngine](https://github.com/Daynlight/Graphite/wiki/RenderingEngine)
 
 ### Project & Versions
-- 🏗️ [Architecture](Architecture.md)
-- 🌟 [Roadmap](Roadmap.md)
-- 🚀 [Versions](Versions.md)
-- 📜 [ChangeLog](ChangeLog.md)
+- 🏗️ [Architecture](https://github.com/Daynlight/Graphite/wiki/Architecture)
+- 🌟 [Roadmap](https://github.com/Daynlight/Graphite/wiki/Roadmap)
+- 🚀 [Versions](https://github.com/Daynlight/Graphite/wiki/Versions)
+- 📜 [ChangeLog](https://github.com/Daynlight/Graphite/wiki/ChangeLog)
 
 ### Community
-- 🤝 [Community](Community.md)
-- 🙏 [Credits](Credits.md)
-- 🐛 [Troubleshooting](Troubleshooting.md)
-- ❓ [FAQ](FAQ.md)
+- 🤝 [Community](https://github.com/Daynlight/Graphite/wiki/Community)
+- 🙏 [Credits](https://github.com/Daynlight/Graphite/wiki/Credits)
+- 🐛 [Troubleshooting](https://github.com/Daynlight/Graphite/wiki/Troubleshooting)
+- ❓ [FAQ](https://github.com/Daynlight/Graphite/wiki/FAQ)
 
 
 

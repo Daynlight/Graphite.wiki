@@ -108,6 +108,8 @@ extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
 - Always clean up in `Destroy()`.
 - Verbose mode for debugging output.
 
+[More about writing scripts](https://github.com/Daynlight/Graphite/wiki/WritingScripts)
+
 
 
 
@@ -150,6 +152,7 @@ public:
 };
 ```
 
+[More about Math](https://github.com/Daynlight/Graphite/wiki/MathLib)
 
 
 
@@ -268,7 +271,7 @@ public:
 - `-s` / `--sandbox`: Enable sandbox mode (safe script execution).
 - `-v` / `-d` / `--verbose` / `--debug`: Enable verbose/debug output.
 
-[More Usage Information](Usage.md)
+[More Usage Information](https://github.com/Daynlight/Graphite/wiki/Usage)
 
 
 
