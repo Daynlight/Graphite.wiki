@@ -152,7 +152,7 @@ public:
 };
 ```
 
-[More about Math](https://github.com/Daynlight/Graphite/wiki/MathLib)
+[More about Math](https://github.com/Daynlight/Graphite/wiki/Math)
 
 
 

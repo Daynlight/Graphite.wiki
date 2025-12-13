@@ -64,7 +64,7 @@ Graphite is **2D/3D math visual** app like **geogebra, desoms, matplotlib in pyt
 - 📦 [PackageManager](https://github.com/Daynlight/Graphite/wiki/PackageManager)
 
 ### References
-- 🧮 [MathLib](https://github.com/Daynlight/Graphite/wiki/MathLib)
+- 🧮 [Math](https://github.com/Daynlight/Graphite/wiki/Math)
 - 🗂️ [APIReference](https://github.com/Daynlight/Graphite/wiki/APIReference)
 - 🖼️ [RenderingEngine](https://github.com/Daynlight/Graphite/wiki/RenderingEngine)
 
