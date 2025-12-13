@@ -1,17 +1,42 @@
-
 # Graphite API Reference
+This **section** is an **overview** of the **classes and functions** that Graphite has.
 
-> 🚧 **Note:** More API features (UI, 3D, package manager) are planned! See Roadmap.md for details.
 
-## Overview
-Graphite is a C++ math visualization app using dynamic script loading via DLL/shared libraries. Users write scripts that implement a standard interface, allowing runtime swapping and safe execution.
 
----
 
-## Main Script Interface
 
+
+
+
+
+## TOC
+- [Graphite API Reference](#graphite-api-reference)
+	- [TOC](#toc)
+	- [Scripts](#scripts)
+		- [Interface](#interface)
+		- [Script Example](#script-example)
+		- [DLL Loading](#dll-loading)
+		- [Error Handling](#error-handling)
+	- [Math Classes](#math-classes)
+		- [Point](#point)
+		- [Plot2D](#plot2d)
+	- [AppRenderer](#apprenderer)
+	- [ScriptController](#scriptcontroller)
+	- [App \[Graphite.cpp, Graphite.h, Flags.h\]](#app-graphitecpp-graphiteh-flagsh)
+	- [Flags](#flags)
+	- [Installer](#installer)
+
+
+
+
+
+
+
+
+
+## Scripts
 All user scripts must implement the following interface:
-
+### Interface
 ```cpp
 class ScriptInterface {
 public:
@@ -29,12 +54,70 @@ extern "C" ScriptInterface* SCRIPT_API GetScript();
 extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script);
 ```
 
----
+### Script Example
+```cpp
+// Graphite
+// Copyright 2025 Daynlight
+// Licensed under the Apache License, Version 2.0.
+// See LICENSE file for details.
 
-## Math Library
 
+#define  BUILDING_SCRIPT_DLL
+#include <Graphite/ScriptInterface.h>
+
+class Script : ScriptInterface{
+	/* ... */ 				// Declarations
+
+  void Init(){
+		/* ... */			// Initialization
+  };
+
+  void Update(){
+		/* ... */			// Update Per Frame
+	};
+
+  void Draw(){
+		/* ... */			// Drawing on window
+	};
+
+  void Destroy(){
+		/* ... */			// Destructor
+  };
+};
+
+
+
+extern "C" ScriptInterface* SCRIPT_API GetScript() {
+  Script* script = new Script();
+  return (ScriptInterface*)script;
+};
+
+extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
+  Script* temp_script = (Script*)script;
+  delete temp_script;
+};
+```
+
+### DLL Loading
+- Scripts are compiled to shared libraries (`Graphite.so`)
+- Loaded/unloaded at runtime via `dlopen`, `dlsym`, `dlclose`
+- Functions: `GetScript`, `DeleteScript`
+
+### Error Handling
+- Use sandbox mode for safer script editing.
+- Always clean up in `Destroy()`.
+- Verbose mode for debugging output.
+
+
+
+
+
+
+
+
+## Math Classes
 ### Point
-
+Point class is used inside script for **drawing single point**. It is than added to **plot**.
 ```cpp
 namespace Graphite::Math {
 	class Point {
@@ -43,72 +126,169 @@ namespace Graphite::Math {
 		void setPos(std::array<float, 2> pos);
 		std::array<float, 3> getColor();
 		void setColor(std::array<float, 3> color);
-		void drawPoint();
 	};
-}
+};
+```
+### Plot2D
+Plot is our **2D canvas** where we **draw elements**. We **add** others **Math classes** to **cells**.
+```cpp
+namespace Graphite::Math{
+class Plot2D{
+public:
+  std::unordered_map<std::string, Graphite::Math::Point> point_cell;
+
+private:
+  void drawPoint(Graphite::Math::Point point);
+
+public:
+  Plot2D();
+  ~Plot2D();
+
+  void draw();
+
+};
+};
 ```
 
----
+
+
+
+
+
+
+## AppRenderer
+AppRenderer is **wrapper** for my [CWindow](https://github.com/daynlight/CWindow) library that contains functions require for Graphite.
+```cpp
+namespace Graphite{
+class AppRenderer{
+private:
+  CW::Renderer::iRenderer* renderer;
+
+public:
+  AppRenderer();
+  ~AppRenderer();
+
+  template<typename F>
+  void renderFrame(F&& fun);
+  bool isRunning();
+
+};
+};
+```
+
+
+
+
+
+
+
+
+
+## ScriptController
+ScriptController is used for **Script compilation** and **hot-reloading** also for **sandbox mode** via **forks**.
+```cpp
+namespace Graphite{
+class ScriptLoader{
+private:
+  std::string path = "";
+  bool cant_find_file_print = 1;
+  std::filesystem::file_time_type lastWriteTime{};
+  
+  void* script_handler = nullptr; 
+  ScriptInterface* script = nullptr;
+
+public:
+  ScriptLoader(const std::string& path);
+  ~ScriptLoader();
+  
+  bool checkLastWrite();
+  void updateScript();
+
+  int compile();
+  int loadModule();
+  void removeModule();
+
+  void init();
+  void update();
+  void draw();
+  void destroy();
+
+};
+};
+```
+
+
+
+
+
+
+
+
+
+## App [Graphite.cpp, Graphite.h, Flags.h]
+It is **entry point** for **program**, **loads flags** and **start Graphite**.
+```h
+namespace Graphite{
+class Graphite{
+private:
+  std::unordered_map<std::string, bool> flags;
+  std::filesystem::path path = std::filesystem::path("./");
+  
+private:
+  void initFile(const std::string& filename, const char* data);
+  void init();
+  void help();
+  void verbose();
+  void sandbox();
+
+  void longFlags(int* i, int args, const char* argv[]);
+  void shortFlags(int* i, int args, const char* argv[]);
+  void detectPath(int* i, int args, const char* argv[]);
+  void detectFlags(int args, const char* argv[]);
+  void executeFlags();
+
+public:
+  void run(int args, const char* argv[]);
+  void runProgram();
+
+};
+};
+```
+
+
+
+
+
+
+
 
 ## Flags
+- `-h` / `--help`: Show help.
+- `-i` / `--init`: Initialize default files.
+- `-s` / `--sandbox`: Enable sandbox mode (safe script execution).
+- `-v` / `-d` / `--verbose` / `--debug`: Enable verbose/debug output.
 
-- `-h` / `--help`: Show help
-- `-i` / `--init`: Initialize default files
-- `-s` / `--sandbox`: Enable sandbox mode (safe script execution)
-- `-v` / `-d` / `--verbose` / `--debug`: Enable verbose/debug output
+[More Usage Information](Usage.md)
 
----
 
-## Renderer
 
-```cpp
-class AppRenderer {
-	AppRenderer();
-	~AppRenderer();
-	bool isRunning();
-	template<typename F> void renderFrame(F&& fun);
-};
-```
 
----
 
-## Script Lifecycle
 
-- **Init**: Setup points, variables, etc.
-- **Update**: Logic per frame
-- **Draw**: Render points/objects
-- **Destroy**: Cleanup resources
 
----
 
-## Example Script
 
-```cpp
-class Script : ScriptInterface {
-	Graphite::Math::Point points[SAMPLES];
-	void Init() { /* ... */ }
-	void Update() { /* ... */ }
-	void Draw() { /* ... */ }
-	void Destroy() { /* ... */ }
-};
-```
+<!-- ## Templates
+Graphite **allows user** to use one of **pre-build template**.
+* Main Template - default empty template -->
 
----
 
-## DLL Loading
 
-- Scripts are compiled to shared libraries (`Graphite.so`)
-- Loaded/unloaded at runtime via `dlopen`, `dlsym`, `dlclose`
-- Functions: `GetScript`, `DeleteScript`
 
----
 
-## Error Handling
 
-- Use sandbox mode for safer script editing
-- Always clean up in `Destroy()`
-- Verbose mode for debugging output
 
----
 
-If you want more detail for any section, let me know which part to expand!
+
+## Installer
+GraphiteInstaller is **small program** for easy **installation process**.

@@ -1,9 +1,33 @@
-
 # Installation
+Basic guide for graphite installation process via **Cmake and Bin** file. **After installation** you can use it from **command line**.
 
-> 🚧 **Note:** Cross-platform support (Windows, macOS) and binary builds are planned! See Roadmap.md for details.
 
-Follow these steps to install Graphite on Linux:
+
+
+
+
+
+
+
+## TOC
+- [Installation](#installation)
+	- [TOC](#toc)
+	- [Prerequisites](#prerequisites)
+	- [Installation Command](#installation-command)
+		- [via CMake](#via-cmake)
+		- [via Binaries](#via-binaries)
+	- [Running Graphite](#running-graphite)
+		- [Run the application with:](#run-the-application-with)
+		- [Use flags like](#use-flags-like)
+	- [Troubleshooting](#troubleshooting)
+
+
+
+
+
+
+
+
 
 ## Prerequisites
 - CMake
@@ -11,29 +35,70 @@ Follow these steps to install Graphite on Linux:
 - Git
 - OpenGL libraries
 
-## Steps
+
+
+
+
+
+
+
+
+## Installation Command
+### via CMake
 ```bash
-git clone --recursive https://github.com/daynlight/Graphite.git
+git clone --recursive https://github.com/daynlight/Graphite.git 
+										# clone with submodules
+
 cd Graphite
 
 mkdir -p build
 cd build
-cmake ..
-cmake --build . --config Release
+cmake .. 								# configure cmake
+cmake --build . --config Release	 	# build in Release
 cd ..
 
 cd bin/
-sudo ./GraphiteInstaller
+sudo ./GraphiteInstaller				# Run Installer
 
 cd ../..
 ```
 
+### via Binaries
+1. Install binaries file from release named ```<version>-bin```.
+2. Run ```GraphiteInstaller``` with sudo
+```bash
+sudo ./GraphiteInstaller
+```
+
+
+
+
+
+
+
+
+
 ## Running Graphite
-Run the application with:
+### Run the application with:
 ```bash
 Graphite <flags> <path>
 ```
-Use flags like `-h`, `-i`, `-s`, `-v` for help, init, sandbox, and verbose modes.
+
+### Use flags like 
+* `-h` - help.
+* `-i` - init.
+* `-s` - sandbox mode.
+* `-v` - verbose modes.
+
+[More Usage Information](Usage.md)
+
+
+
+
+
+
+
+
 
 ## Troubleshooting
-See `Troubleshooting.md` for common issues and solutions.
+See [Troubleshooting.md](Troubleshooting.md) for common issues and solutions.
