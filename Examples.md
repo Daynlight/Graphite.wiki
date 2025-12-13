@@ -13,8 +13,8 @@ Here are **some example scripts** and **usage patterns** for Graphite. You can f
 ## TOC
 - [Graphite Examples](#graphite-examples)
 	- [TOC](#toc)
-	- [Example 1: Sin Curve](#example-1-sin-curve)
-	- [Example 2: Bezier Curve](#example-2-bezier-curve)
+	- [Examples](#examples)
+		- [Example 3: Plots](#example-3-plots)
 	- [How to Run](#how-to-run)
 
 
@@ -25,7 +25,8 @@ Here are **some example scripts** and **usage patterns** for Graphite. You can f
 
 
 
-## Example 1: Sin Curve
+## Examples
+<!-- ### Example 1: Sin Curve
 Visualizes a **sine wave** using **points**.
 
 ```cpp
@@ -73,7 +74,7 @@ extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
 
 
 
-## Example 2: Bezier Curve
+### Example 2: Bezier Curve
 Visualizes a **quadratic Bezier curve**.
 
 ```cpp
@@ -124,7 +125,7 @@ extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
 	Script* temp_script = (Script*)script;
 	delete temp_script;
 }
-```
+``` -->
 
 
 
@@ -134,7 +135,7 @@ extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
 
 
 
-<!-- ## Example 3: Plots
+### Example 3: Plots
 Plots usage example.
 ```cpp
 // Graphite
@@ -183,7 +184,7 @@ extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
   Script* temp_script = (Script*)script;
   delete temp_script;
 };
-``` -->
+```
 
 
 
