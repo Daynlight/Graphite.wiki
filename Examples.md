@@ -1,15 +1,32 @@
 
 # Graphite Examples
+Here are **some example scripts** and **usage patterns** for Graphite. You can find **these** in the [Examples folder](https://github.com/Daynlight/Graphite/tree/main/Examples) of **the repository**.
 
-> 🚧 **Note:** More advanced and 3D examples are planned! See Roadmap.md for future updates.
 
-Here are some example scripts and usage patterns for Graphite. You can find these in the `Examples` folder of the repository.
 
----
+
+
+
+
+
+
+## TOC
+- [Graphite Examples](#graphite-examples)
+	- [TOC](#toc)
+	- [Example 1: Sin Curve](#example-1-sin-curve)
+	- [Example 2: Bezier Curve](#example-2-bezier-curve)
+	- [How to Run](#how-to-run)
+
+
+
+
+
+
+
+
 
 ## Example 1: Sin Curve
-
-Visualizes a sine wave using points.
+Visualizes a **sine wave** using **points**.
 
 ```cpp
 #define BUILDING_SCRIPT_DLL
@@ -48,11 +65,16 @@ extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
 }
 ```
 
----
+
+
+
+
+
+
+
 
 ## Example 2: Bezier Curve
-
-Visualizes a quadratic Bezier curve.
+Visualizes a **quadratic Bezier curve**.
 
 ```cpp
 #define BUILDING_SCRIPT_DLL
@@ -104,15 +126,80 @@ extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
 }
 ```
 
----
+
+
+
+
+
+
+
+
+<!-- ## Example 3: Plots
+Plots usage example.
+```cpp
+// Graphite
+// Copyright 2025 Daynlight
+// Licensed under the Apache License, Version 2.0.
+// See LICENSE file for details.
+
+
+#define  BUILDING_SCRIPT_DLL
+#include <Graphite/ScriptInterface.h>
+
+#include <stdio.h>
+#include <math.h>
+
+
+class Script : ScriptInterface{
+
+  Graphite::Math::Plot2D plot;
+
+
+  void Init(){
+    plot["1"] = Graphite::Math::Point({0.2f, 0.1f});
+  };
+
+  void Update(){
+    
+  };
+
+  void Draw(){
+    plot.draw();
+  };
+
+  void Destroy(){
+
+  };
+};
+
+
+
+extern "C" ScriptInterface* SCRIPT_API GetScript() {
+  Script* script = new Script();
+  return (ScriptInterface*)script;
+};
+
+extern "C" void SCRIPT_API DeleteScript(ScriptInterface* script) {
+  Script* temp_script = (Script*)script;
+  delete temp_script;
+};
+``` -->
+
+
+
+
+
+
+
+
 
 ## How to Run
-
-1. Place your script in the project directory as `Graphite.cpp`.
-2. Build and run Graphite:
+1. [Install Graphite](Installation.md) 
+2. Place your script in the project directory as `Graphite.cpp`.
+3. Run Graphite:
 	 ```bash
 	 Graphite <flags> <path>
 	 ```
-3. Use flags like `-h`, `-i`, `-s`, `-v` for help, init, sandbox, and verbose modes.
+[More Usage Information](Usage.md)
 
-See the repository and `Examples` folder for more sample scripts.
+See the **repository** and [Examples folder](https://github.com/Daynlight/Graphite/tree/main/Examples) for more **sample scripts**.
