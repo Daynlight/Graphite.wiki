@@ -194,21 +194,21 @@ CPU: Generate points → Organize into chunks → Mark dirty chunks GPU: Read fr
 
 
 ## TODO
-- [ ] Footer
-- [ ] Sidebar
-- [ ] ApiRef
+- [x] Footer
+- [x] Sidebar
+- [x] ApiRef
 - [ ] Architecture
-- [ ] Changelog
-- [ ] Community
-- [ ] Credits
-- [ ] Examples
-- [ ] Faq
-- [ ] Home
-- [ ] Installation
-- [ ] Math
-- [ ] PackageManager
+- [x] Changelog
+- [x] Community
+- [x] Credits
+- [x] Examples
+- [x] Faq
+- [x] Home
+- [x] Installation
+- [x] Math
+- [x] PackageManager
 - [ ] Planning
-- [ ] Rendering Engine
+- [x] Rendering Engine
 - [ ] Roadmap
 - [ ] Troubleshooting
 - [ ] Tutorials
