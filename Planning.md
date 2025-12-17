@@ -4,7 +4,43 @@ This section is about **planning, decisions and trade-offs**.
 
 
 
+
+
+
+
+
 ## TOC
+- [Planning](#planning)
+  - [TOC](#toc)
+  - [Generating Points](#generating-points)
+    - [Concept](#concept)
+  - [Graphite Rendering Strategy](#graphite-rendering-strategy)
+    - [Overview](#overview)
+    - [Core Concepts](#core-concepts)
+      - [1. SSBO (Shader Storage Buffers)](#1-ssbo-shader-storage-buffers)
+      - [2. LOD (Level of Detail)](#2-lod-level-of-detail)
+      - [3. Chunking System](#3-chunking-system)
+      - [4. Partial Updates](#4-partial-updates)
+    - [Pipeline](#pipeline)
+    - [Trade-offs](#trade-offs)
+    - [Implementation Phases](#implementation-phases)
+    - [Performance Target](#performance-target)
+    - [Status](#status)
+
+
+
+
+
+
+
+
+
+## Generating Points
+### Concept
+1. We separate whole viewport to blocks.
+2. We use derivate for checking if changes are static 
+
+
 
 
 
@@ -15,6 +51,10 @@ This section is about **planning, decisions and trade-offs**.
 
 ### Overview
 Efficient rendering for math visualizations with large datasets and hot-reload support.
+
+
+
+
 
 
 
