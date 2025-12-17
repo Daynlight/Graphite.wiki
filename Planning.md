@@ -26,6 +26,7 @@ This section is about **planning, decisions and trade-offs**.
     - [Implementation Phases](#implementation-phases)
     - [Performance Target](#performance-target)
     - [Status](#status)
+  - [TODO](#todo)
 
 
 
@@ -72,6 +73,9 @@ Efficient rendering for math visualizations with large datasets and hot-reload s
 
 
 
+
+
+
 #### 2. LOD (Level of Detail)
 **What:** Adaptive point density based on zoom  
 **Why:** Render fewer points when zoomed out, more when zoomed in  
@@ -79,6 +83,9 @@ Efficient rendering for math visualizations with large datasets and hot-reload s
 - Far view: Every 10th point
 - Medium:  Every 2nd point  
 - Close:  All points
+
+
+
 
 
 
@@ -95,6 +102,9 @@ Efficient rendering for math visualizations with large datasets and hot-reload s
 
 
 
+
+
+
 #### 4. Partial Updates
 **What:** Only re-upload modified chunks to GPU  
 **Why:** Minimal CPU→GPU transfer  
@@ -105,8 +115,15 @@ Efficient rendering for math visualizations with large datasets and hot-reload s
 
 
 
+
+
+
 ### Pipeline
 CPU: Generate points → Organize into chunks → Mark dirty chunks GPU: Read from SSBO → Apply LOD → Render visible points Update: Recompute dirty chunks → Upload to GPU (partial)
+
+
+
+
 
 
 
@@ -131,6 +148,9 @@ CPU: Generate points → Organize into chunks → Mark dirty chunks GPU: Read fr
 
 
 
+
+
+
 ### Implementation Phases
 
 1. **Fix current bug** (only last point renders)
@@ -138,6 +158,9 @@ CPU: Generate points → Organize into chunks → Mark dirty chunks GPU: Read fr
 3. **Add chunking** + partial updates
 4. **Implement LOD** system
 5. **Test & optimize**
+
+
+
 
 
 
@@ -153,7 +176,42 @@ CPU: Generate points → Organize into chunks → Mark dirty chunks GPU: Read fr
 
 
 
+
+
+
+
 ### Status
 **Current:** Refactoring (bug fix needed)  
 **Next:** SSBO implementation  
 **Priority:** Resume after rest
+
+
+
+
+
+
+
+
+
+## TODO
+- [ ] Footer
+- [ ] Sidebar
+- [ ] ApiRef
+- [ ] Architecture
+- [ ] Changelog
+- [ ] Community
+- [ ] Credits
+- [ ] Examples
+- [ ] Faq
+- [ ] Home
+- [ ] Installation
+- [ ] Math
+- [ ] PackageManager
+- [ ] Planning
+- [ ] Rendering Engine
+- [ ] Roadmap
+- [ ] Troubleshooting
+- [ ] Tutorials
+- [ ] Usage
+- [ ] Versions
+- [ ] Writing Scripts
