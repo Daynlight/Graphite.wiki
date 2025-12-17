@@ -19,6 +19,7 @@
 - 🌟 [Roadmap](https://github.com/Daynlight/Graphite/wiki/Roadmap)
 - 🚀 [Versions](https://github.com/Daynlight/Graphite/wiki/Versions)
 - 📜 [ChangeLog](https://github.com/Daynlight/Graphite/wiki/ChangeLog)
+- 🐶 [Planning](https://github.com/Daynlight/Graphite/wiki/Planning)
 
 ### Community
 - 🤝 [Community](https://github.com/Daynlight/Graphite/wiki/Community)
