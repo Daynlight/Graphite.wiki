@@ -39,7 +39,7 @@ This section is about **planning, decisions and trade-offs**.
 ## Generating Points
 ### Concept
 1. We separate whole viewport to blocks.
-2. We use derivate for checking if changes are static 
+2. We use derivate for checking if changes are static.
 
 
 
